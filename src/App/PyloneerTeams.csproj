@@ -15,10 +15,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="ui/TeamsBridge.js" LogicalName="TeamsBridge.js" />
     <EmbeddedResource Include="ui/WindowFrame.js" LogicalName="WindowFrame.js" />
     <EmbeddedResource Include="ui/Setup.html" LogicalName="Setup.html" />
-    <EmbeddedResource Include="ui/PYLONEER Teams.html" LogicalName="PYLONEER Teams.html" />
+    <!-- 개발 중에는 화면 개발 서버를 쓰므로 배포 빌드에만 넣는다. scripts/build.ps1이 먼저 만든다. -->
+    <EmbeddedResource Include="../Web/dist/index.html" LogicalName="Teams.html" Condition="'$(Configuration)' == 'Release'" />
   </ItemGroup>
 </Project>
 

@@ -5,7 +5,6 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Interop;
-using System.Windows.Threading;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
 
@@ -15,18 +14,18 @@ public partial class MainWindow : Window
 {
     private const string Origin = "https://pyloneer-teams.local";
     private const string SetupUrl = Origin + "/setup";
-    private const string TeamsUrl = Origin + "/teams";
     private readonly WebView2 browser = new();
-    private readonly string? devUi = FindDevUi();
+    private static readonly string? DevUrl = FindDevUrl();
+    private static readonly string TeamsUrl = DevUrl ?? Origin + "/teams";
     private readonly bool installed;
     private readonly WindowFrame? frame;
     private bool complete;
 
     public MainWindow()
     {
-        installed = devUi is not null || Installation.IsInstalledExecutable;
+        installed = DevUrl is not null || Installation.IsInstalledExecutable;
         InitializeComponent();
-        Title = devUi is not null ? "PYLONEER Teams (개발)" : installed ? "PYLONEER Teams" : "PYLONEER Teams 설치";
+        Title = DevUrl is not null ? "PYLONEER Teams (개발)" : installed ? "PYLONEER Teams" : "PYLONEER Teams 설치";
         Width = installed ? 1320 : 842;
         Height = installed ? 850 : 580;
         MinWidth = 560;
@@ -59,10 +58,10 @@ public partial class MainWindow : Window
         Loaded -= InitializeBrowser;
         try
         {
-            var env = await CoreWebView2Environment.CreateAsync(userDataFolder: Installation.BrowserData + (devUi is null ? "" : "-dev"));
+            var env = await CoreWebView2Environment.CreateAsync(userDataFolder: Installation.BrowserData + (DevUrl is null ? "" : "-dev"));
             await browser.EnsureCoreWebView2Async(env);
             var core = browser.CoreWebView2;
-            core.Settings.AreDevToolsEnabled = devUi is not null;
+            core.Settings.AreDevToolsEnabled = DevUrl is not null;
             core.Settings.IsNonClientRegionSupportEnabled = true;
             core.NavigationStarting += (_, request) => request.Cancel = request.Uri != (installed ? TeamsUrl : SetupUrl);
             core.NewWindowRequested += (_, request) => request.Handled = true;
@@ -73,7 +72,7 @@ public partial class MainWindow : Window
                 var resource = request.Request.Uri switch
                 {
                     SetupUrl => "Setup.html",
-                    TeamsUrl => "PYLONEER Teams.html",
+                    _ when request.Request.Uri == TeamsUrl => "Teams.html",
                     _ => null
                 };
                 var stream = resource is null ? null : OpenResource(resource);
@@ -85,11 +84,8 @@ public partial class MainWindow : Window
                 var teamsBridge = new TeamsBridge(TeamsUrl, AgentRuntime.CreateDefault());
                 core.WebMessageReceived += teamsBridge.Receive;
                 frame!.Connect(core, TeamsUrl);
-                foreach (var name in new[] { "TeamsBridge.js", "WindowFrame.js" })
-                {
-                    using var script = new StreamReader(OpenResource(name)!);
-                    await core.AddScriptToExecuteOnDocumentCreatedAsync(await script.ReadToEndAsync());
-                }
+                using var script = new StreamReader(OpenResource("WindowFrame.js")!);
+                await core.AddScriptToExecuteOnDocumentCreatedAsync(await script.ReadToEndAsync());
             }
             else
             {
@@ -98,8 +94,6 @@ public partial class MainWindow : Window
             }
 
             core.Navigate(installed ? TeamsUrl : SetupUrl);
-            if (devUi is not null)
-                ReloadOnSave(devUi, core);
         }
         catch (Exception error)
         {
@@ -109,35 +103,19 @@ public partial class MainWindow : Window
         }
     }
 
-    // 개발 모드(dev.cmd)는 설치 없이 앱을 열고 화면 파일을 폴더에서 바로 읽는다. 배포 빌드에는 포함되지 않는다.
-    private static string? FindDevUi()
+    // 개발 모드(dev.cmd)는 설치 없이 앱을 열고 화면 개발 서버(src/Web)에 연결한다. 배포 빌드에는 포함되지 않는다.
+    private static string? FindDevUrl()
     {
 #if DEBUG
         var args = Environment.GetCommandLineArgs();
         var index = Array.IndexOf(args, "--dev");
         if (index >= 0 && index + 1 < args.Length)
-            return Path.GetFullPath(args[index + 1]);
+            return args[index + 1];
 #endif
         return null;
     }
 
-    private void ReloadOnSave(string folder, CoreWebView2 core)
-    {
-        // 저장 한 번에 이벤트가 여러 번 오므로 잠시 모았다가 한 번만 새로고침한다.
-        var delay = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
-        delay.Tick += (_, _) => { delay.Stop(); core.Reload(); };
-        var watcher = new FileSystemWatcher(folder, "*.html") { EnableRaisingEvents = true };
-        void Restart(object sender, FileSystemEventArgs args) =>
-            Dispatcher.InvokeAsync(() => { delay.Stop(); delay.Start(); });
-        watcher.Changed += Restart;
-        watcher.Created += Restart;
-        watcher.Renamed += Restart;
-        Closed += (_, _) => { watcher.Dispose(); delay.Stop(); };
-    }
-
-    private Stream? OpenResource(string name) => devUi is null
-        ? Assembly.GetExecutingAssembly().GetManifestResourceStream(name)
-        : new MemoryStream(File.ReadAllBytes(Path.Combine(devUi, name)));
+    private static Stream? OpenResource(string name) => Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
 
     private async void SetupMessage(object? sender, CoreWebView2WebMessageReceivedEventArgs args)
     {

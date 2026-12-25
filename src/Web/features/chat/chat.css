@@ -1,0 +1,41 @@
+.feed { overflow: auto; flex: 1; padding: 0 4% 12px; scrollbar-width: thin; scrollbar-color: var(--line) transparent }
+.day { display: flex; align-items: center; gap: 16px; color: var(--mute); font-size: 13px; margin: 22px 0 }
+.day:before, .day:after { content: ''; height: 1px; background: var(--line); flex: 1 }
+.msg { display: flex; gap: 13px; margin: 0 0 clamp(20px,3vh,36px); align-items: flex-start }
+.msg:last-child { margin-bottom: 6px }
+.msg>div { flex: 1 }
+.msg b { font-weight: 680 }
+.msg time { font-size: 12px; margin-left: 8px }
+mark { background: var(--tint); color: var(--primary); font-weight: 600; padding: 2px 5px; border-radius: 5px }
+.file { border: 1px solid var(--line); border-radius: 13px; padding: 14px; margin-top: 12px }
+.file { width: min(100%,350px); text-align: left; justify-content: flex-start; font-size: 14px; gap: 12px; padding: 11px 14px }
+.pdf { background: #ffeded; color: var(--danger); border-radius: 9px; padding: 10px }
+.file small { display: block; margin-top: 4px; font-size: 12px }
+.reply { color: var(--primary); font-size: 13px; margin-top: 6px; padding: 4px 0 }
+.compose { margin: 12px 4% 24px; padding: 12px 15px; border: 1px solid var(--line); box-shadow: 0 3px 12px #15173708; border-radius: 15px }
+.compose:focus-within { border-color: var(--accent) }
+.compose textarea { width: 100%; resize: none; height: 43px }
+.compose button { color: var(--mute) }
+.compose .primary { color: white; padding: 8px 11px }
+.compose .row { gap: 3px }
+@media (max-height: 840px) {
+  .msg { margin-bottom: 16px }
+  .day { margin: 13px 0 }
+  .compose { margin: 6px 4% 14px; padding: 8px 12px }
+  .compose textarea { height: 31px }
+}
+@media (max-height: 960px) {
+  .day { margin: 14px 0 }
+  .msg { margin-bottom: 16px }
+  .compose { margin: 7px 4% 17px }
+  .compose textarea { height: 36px }
+  .file { margin-top: 8px }
+}
+@media (max-height: 865px) {
+  .feed>.msg:nth-child(3):has(+.msg+.msg .card) { display: none }
+  .day { margin: 11px 0 }
+  .compose { margin: 6px 4% 12px }
+  .msg { margin-bottom: 13px }
+  .compose textarea { height: 30px }
+}
+.reply, .compose button[title="에이전트 호출"] { color: var(--primary) }

@@ -1,0 +1,31 @@
+.card { border: 1px solid var(--line); border-radius: 13px; padding: 14px; margin-top: 12px }
+.card { max-width: 510px; padding: 18px 20px; box-shadow: 0 3px 9px #32385f08; background: white; border-color: var(--line) }
+.card strong { font-size: 17px }
+.cal { background: var(--tint); color: var(--primary); padding: 9px; border-radius: 10px }
+.badge { font-size: 12px; color: #a46209; background: #fff1d6; border-radius: 6px; padding: 4px 8px; font-weight: 600 }
+.field { font-size: 14px; margin: 13px 0 }
+.field small { width: 52px }
+.actions { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 15px; gap: 8px }
+@media (max-height: 840px) {
+  .card { padding: 13px 16px }
+  .field { margin: 9px 0 }
+  .actions { padding-top: 10px; margin-top: 10px }
+}
+@media (max-width: 1150px) {
+  .card { padding: 12px }
+}
+@media (max-height: 960px) {
+  .card { padding: 14px 17px }
+  .field { margin: 10px 0 }
+  .actions { margin-top: 10px; padding-top: 10px }
+}
+@media (max-height: 865px) {
+  .field { margin: 8px 0 }
+  .card { padding: 12px 15px }
+}
+.card { border-color: #c1e5e5; box-shadow: 0 3px 12px #087d810a }
+.badge { color: #895800 }
+.badge:before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--warn); border-radius: 50%; margin: 0 5px 2px 0 }
+.badge[style*="color"]:before { background: currentColor }
+.actions button.end { color: var(--danger) }
+.actions button.end:hover { background: #fff0ef }

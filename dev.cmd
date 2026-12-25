@@ -1,4 +1,5 @@
 @echo off
-cd /d "%~dp0"
-dotnet run --project src\App\PyloneerTeams.csproj -- --dev "%~dp0src\App\ui"
+cd /d "%~dp0src\Web"
+if not exist node_modules call npm ci
+node dev.mjs
 if errorlevel 1 pause

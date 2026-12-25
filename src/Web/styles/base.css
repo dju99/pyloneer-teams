@@ -1,0 +1,15 @@
+#root { display: contents }
+* { box-sizing: border-box }
+button, input, textarea, select { font: inherit; color: inherit; border: none; background: none; outline-color: var(--accent) }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; padding: 6px; border-radius: 7px; font-weight: 500; white-space: nowrap }
+button:hover { background: var(--tint) }
+svg { flex: none; vertical-align: middle }
+svg.ico { width: 18px; height: 18px; stroke-width: 1.8 }
+.row, footer { display: flex; align-items: center; gap: 10px }
+.end { margin-left: auto }
+small, time { color: var(--mute); font-size: 13px; font-weight: 450 }
+p { line-height: 1.58; margin: 5px 0; color: var(--ink); word-break: keep-all }
+::placeholder { color: var(--mute) }
+select { padding: 12px; border: 1px solid var(--line); border-radius: 9px; width: 100%; margin: 6px 0 15px }
+button:disabled { opacity: .55; cursor: default }
+[hidden] { display: none !important }

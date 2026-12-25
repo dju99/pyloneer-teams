@@ -1,0 +1,29 @@
+.pic { position: relative; display: inline-flex; flex: none }
+.pic img { width: 100%; border-radius: 36% }
+.dot { border-radius: 100%; width: 8px; height: 8px; background: var(--ok); display: inline-block }
+.pic .dot { position: absolute; bottom: -1px; right: -2px; border: 2px solid #FFFFFF; width: 11px; height: 11px }
+.faces { display: flex; padding-left: 7px }
+.faces img { border-radius: 50%; outline: 2px solid white }
+.faces .pic { margin-left: -7px }
+.tag { background: var(--tint); color: var(--primary); font-weight: 600; padding: 2px 5px; border-radius: 5px }
+.tag { font-size: 11px; vertical-align: 2px; margin-left: 6px }
+dialog .item { border: 1px solid var(--line); border-radius: 13px; padding: 14px; margin-top: 12px }
+.btn, .primary { border: 1px solid var(--line); background: white; font-size: 14px; padding: 9px 15px }
+.primary { background: var(--primary); color: white; border-color: transparent }
+.primary:hover { background: #056468 }
+.tabs { border-bottom: 1px solid var(--line); margin: 17px 0 20px }
+.tabs button { border-radius: 0; color: var(--mute); padding: 13px 2px; margin-right: 16px; font-size: 14px }
+.tabs .active { color: var(--primary); border-bottom: 2px solid; font-weight: 700 }
+.box { border: 1px solid var(--line); background: white; border-radius: 14px; padding: 17px; margin: 12px 0 }
+.wide { width: 100% }
+dialog { border: none; color: inherit; padding: 26px; border-radius: 20px; width: 465px; box-shadow: 0 20px 90px #17163938 }
+dialog::backdrop { background: #16183555 }
+dialog h3 { margin: 0 0 20px }
+dialog input { padding: 12px; border: 1px solid var(--line); border-radius: 9px; width: 100%; margin: 6px 0 15px }
+dialog .item { width: 100%; justify-content: flex-start; text-align: left; white-space: normal }
+#toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%); color: white; background: var(--ink); border-radius: 10px; padding: 12px 18px; z-index: 5 }
+@media (max-width: 1150px) {
+  .btn, .primary { padding: 8px }
+}
+dialog { background: #fff }
+.pic .agentAvatar { width: 100%; border-radius: 36% }

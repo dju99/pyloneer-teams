@@ -1,0 +1,50 @@
+body { margin: 0; font: 15px P,sans-serif; color: var(--ink); display: grid; grid-template-columns: clamp(222px,18vw,274px) 1fr; height: 100vh; min-width: 960px }
+header { display: flex; align-items: center; gap: 10px }
+nav { background: #FFFFFF; color: var(--ink); padding: 0 15px; display: flex; flex-direction: column; overflow: auto }
+nav button { justify-content: flex-start; width: 100%; padding: 10px 13px; gap: 12px; min-height: 39px }
+nav button:hover { background: var(--surface) }
+nav .sel { background: var(--tint) !important; color: var(--primary); font-weight: 650 }
+nav .group { margin: 22px 9px 8px; color: var(--mute); font-size: 13px; font-weight: 600 }
+nav .group button { width: auto; min-height: 0; padding: 3px }
+nav hr { margin: 18px 8px 0; border: none; border-bottom: 1px solid var(--line) }
+nav footer { margin-top: auto; padding: 14px 0; border-top: 1px solid var(--line) }
+nav footer button { width: auto; padding: 6px }
+nav footer small { color: var(--mute) }
+nav .count { background: var(--primary); color: white; font-size: 12px; padding: 2px 7px; border-radius: 7px }
+.brand { color: var(--ink); font: bold 18px Arial; letter-spacing: -.7px; height: 76px; flex: none; margin: 0 8px 12px }
+.brand span { font: 500 16px P; color: var(--mute); margin-left: -5px }
+main { min-width: 0; display: grid; grid-template-rows: 64px 1fr; min-height: 0 }
+header { padding: 0 26px; border-bottom: 1px solid var(--line); gap: 16px }
+header button { color: var(--mute) }
+header .search { background: var(--surface); width: min(40%,460px); justify-content: flex-start; color: var(--mute); padding: 9px 13px; font-size: 14px }
+kbd { font: 12px P; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px }
+.space { display: grid; grid-template-columns: 1fr clamp(315px,25vw,400px); min-height: 0 }
+.space.single { grid-template-columns: 1fr }
+article { display: flex; flex-direction: column; min-width: 0; overflow: hidden }
+.heading { padding: 0 28px; height: 72px; border-bottom: 1px solid var(--line); flex: none }
+.heading strong { font-size: 21px }
+.heading button { color: var(--mute); font-size: 14px }
+.heading .on { color: var(--primary); background: var(--tint) }
+nav footer small { display: block; margin-top: 4px; font-size: 12px }
+@media (max-height: 840px) {
+  .heading { height: 57px }
+  .brand { height: 58px; margin-bottom: 5px }
+  nav .group { margin-top: 10px }
+  nav button { min-height: 34px; padding: 6px 10px }
+  nav hr { margin-top: 9px }
+  main { grid-template-rows: 54px 1fr }
+}
+@media (max-width: 1150px) {
+  .heading { padding: 0 15px }
+  .heading .faces, .optional { display: none }
+  .space { grid-template-columns: 1fr 285px }
+  body { font-size: 14px; grid-template-columns: 200px 1fr }
+  .brand { font-size: 15px }
+  nav { padding: 0 9px }
+}
+body { background: var(--surface) }
+nav { border-right: 1px solid var(--line) }
+nav button>.ico { color: var(--mute) }
+nav .sel>.ico, .heading>svg { color: var(--primary) }
+header, article { background: #fff }
+.agentNav span:nth-child(2) { overflow: hidden; text-overflow: ellipsis }

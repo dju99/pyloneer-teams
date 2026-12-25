@@ -1,0 +1,27 @@
+aside { background: var(--surface); border-left: 1px solid var(--line); padding: 0 21px 18px; overflow: auto }
+aside h3 { height: 72px; margin: 0; font-size: 17px }
+.hero { background: var(--primary); position: relative; overflow: hidden; border-radius: 16px; padding: 23px 18px; color: #FFFFFF }
+.hero strong { font-size: 22px; display: block; margin: 5px 0 12px }
+.hero small { color: var(--tint) }
+.hero .row { font-size: 13px; gap: 6px }
+.hero>svg { position: absolute; width: 48%; right: 0; top: 0; height: 100% }
+.step { position: relative; padding: 0 0 23px 29px; font-size: 14px; font-weight: 550 }
+.step:before { content: ''; position: absolute; left: 9px; top: 16px; height: 100%; border-left: 1px dashed var(--line) }
+.step:last-child:before { display: none }
+.step:last-child { padding-bottom: 2px }
+.step i { position: absolute; left: 0; top: 0; display: grid; place-items: center; background: #ece9ff; color: var(--primary); width: 19px; height: 19px; border-radius: 50% }
+.step i svg { width: 13px }
+.step small { display: block; margin-top: 6px; line-height: 1.45 }
+.step time { float: right; font-size: 12px }
+@media (max-height: 840px) {
+  aside h3 { height: 57px }
+  .step { padding-bottom: 16px }
+}
+@media (max-width: 1150px) {
+  aside { padding: 0 12px }
+}
+aside h3>svg { color: var(--primary) }
+.hero .dot { outline: 2px solid #ffffff44 }
+.hero>svg { filter: drop-shadow(0 6px 9px #003c4033) }
+.step i { background: #eaf6ee; color: var(--ok) }
+.step:last-child i { background: var(--tint); color: var(--primary) }
