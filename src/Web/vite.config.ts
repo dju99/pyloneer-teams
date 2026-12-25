@@ -17,5 +17,6 @@ const notices: Plugin = {
 export default defineConfig({
   plugins: [react(), viteSingleFile(), notices],
   build: {assetsInlineLimit: Number.MAX_SAFE_INTEGER, chunkSizeWarningLimit: 5000},
-  server: {host: '127.0.0.1', port: 5190, strictPort: true}
+  // 5190은 SDEV Studio, 5173은 IdeaBoard가 쓴다.
+  server: {host: '127.0.0.1', port: 5200, strictPort: true}
 })
