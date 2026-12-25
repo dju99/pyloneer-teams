@@ -1,6 +1,6 @@
 import {useAgents} from '../features/agents/store'
 import {useCalendar} from '../features/calendar/store'
-import {scrollFeed, useChat} from '../features/chat/store'
+import {scrollFeed, switchChatRoom, useChat} from '../features/chat/store'
 import {closeModal} from '../ui/Modal'
 import {useShell} from './shell'
 
@@ -9,7 +9,7 @@ export function openRoom(room: string, scrollTo: 'top' | 'bottom' = 'top') {
   const agent = useAgents.getState().agents.findIndex(item => item.name === room)
   if (agent >= 0) useAgents.setState({active: agent})
   closeModal()
-  useChat.setState({room, draft: ''})
+  switchChatRoom(room)
   useShell.setState({view: 'chat'})
   scrollFeed(scrollTo)
 }

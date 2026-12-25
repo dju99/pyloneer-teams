@@ -22,6 +22,18 @@ export const useChat = create<Chat>(() => ({
   room: demoChannel, channels, messages: {}, files: [], replies, draft: '', favorite: false, scroll: {to: 'top'}
 }))
 
+const inactiveDrafts = new Map<string, string>()
+
+export function switchChatRoom(room: string) {
+  const {room: currentRoom, draft} = useChat.getState()
+  if (room === currentRoom) return
+
+  if (draft) inactiveDrafts.set(currentRoom, draft)
+  const nextDraft = inactiveDrafts.get(room) ?? ''
+  inactiveDrafts.delete(room)
+  useChat.setState({room, draft: nextDraft})
+}
+
 export const scrollFeed = (to: 'top' | 'bottom') => useChat.setState({scroll: {to}})
 
 const addMessage = (room: string, message: ChatMessage) => useChat.setState(({messages}) =>
