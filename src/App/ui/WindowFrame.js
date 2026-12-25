@@ -4,6 +4,8 @@ addEventListener('DOMContentLoaded', () => {
   style.textContent = `
     #top, .brand { app-region: drag; user-select: none }
     #top button { app-region: no-drag }
+    /* 팝업이 열려 있으면 헤더를 눌러도 팝업이 닫히도록 창 끌기를 끈다. */
+    :root:has(#modal[open]) :is(#top, .brand) { app-region: no-drag }
     #top { padding-right: 150px }
     #windowButtons { position: fixed; top: 0; right: 0; z-index: 10; height: 63px; display: flex; background: #fff; app-region: no-drag }
     dialog #windowButtons { background: none }

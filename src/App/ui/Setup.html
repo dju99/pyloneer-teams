@@ -104,6 +104,7 @@ function finish(){if(el('openApp').checked)location.href='./PYLONEER%20Teams.htm
 function cancel(){if(phase>=2)return stopSetup();clearInterval(timer);el('confirmExit').showModal()}
 function resume(){el('confirmExit').close();if(phase===1)run()}
 el('confirmExit').oncancel=e=>{e.preventDefault();resume()}
+el('confirmExit').onclick=e=>{const d=e.currentTarget,r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))resume()}
 function stopSetup(){
  el('confirmExit').close();const done=phase===2;phase=3
  screenView('<h1>'+(done?'설치 마법사를 종료했습니다':'설치를 취소했습니다')+'</h1><p>시안에서는 실제로 앱을 설치하거나 Windows 설정을 변경하지 않습니다.</p>','<button class=primary onclick="welcome()">처음부터 보기</button>')
